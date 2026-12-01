@@ -1,82 +1,90 @@
-## Hostel Management System
+# NexStay
 
-This is a full stack MERN project that involves a **client (Student)** and an **admin (Hostel Warden)** that can interact with each other. The student can address their issues that they face in their hostel and the warden can address those issues accordingly.
+Hostel management system for college campuses. Students, wardens and admins each get their own portal for room allotment, gate passes, complaints and fee payments, replacing paper registers and spreadsheets.
 
-![Main Screen](https://i.postimg.cc/8P028NJv/image.png)
+![NexStay landing page](https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/zqjpvlrlwxqaqzfcfobs)
 
-## Tech Stack
- - **Frontend:** NextJS, ReactJS, Material UI
- - **Backend:** Node JS, Express JS, Mongoose
- - **Database:** MongoDB
- - **Authentication:** Next-Auth
- - **Deployment:** Vercel. Click [here](https://hostel-management-system-mu.vercel.app/) to visit.
-
-## Repository Structure
-
-The entire project has been divided into three repositories:
-- **Client(Student):** (This repository)
-- **Admin(Hostel Warden):** [Hostel Management System - Admin](https://github.com/Aradhya0/Hostel-Management-System-Admin)
-- **Backend:** [Hostel Management System - Backend](https://github.com/Aradhya0/Hostel-Management-System-Backend)
-  
-You can click any particular repository to navigate and browse the code for that particular repository.
-
+**Live demo:** [nexstayy.netlify.app](https://nexstayy.netlify.app/)
 
 ## Features
 
-- **Student Management**: Keep track of hostel residents, their personal information, and room allocation details.
-- **Staff Management**: Keep records of hostel staff and their duties.
-- **Complaints and Feedback**: Allow students to submit complaints and feedback.
-- **Authentication and Authorization**: Secure access to different endpoints using authentication and authorization mechanisms.
+- **Room allotment:** view room and bed availability by block, request allotment or a room change.
+- **Gate pass:** students apply online, wardens approve or reject, and the request status is tracked.
+- **Complaints:** students raise hostel issues and follow their status until resolved.
+- **Fees and fines:** online payment through Razorpay, with a downloadable PDF receipt.
+- **Role-based portals:** separate Student, Warden and Admin interfaces with access control on every route.
+- **Account security:** JWT sessions in HttpOnly cookies, plus change, forgot and reset password flows over email.
 
-## Deployment
+## Tech stack
 
-- **Frontend:** https://hostel-management-system-mu.vercel.app/
-- **Backend:** https://hms-backend-89o3.onrender.com/
-- **Admin:** https://hostel-management-system-admin.vercel.app/
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js (App Router), React, Tailwind CSS |
+| Backend | Node.js, Express, TypeScript |
+| Database | MongoDB, Mongoose |
+| Auth | JWT in HttpOnly cookies |
+| Payments | Razorpay |
+| Email | Nodemailer |
+| Receipts | jsPDF |
 
-## Running on Local Machine
+## Project structure
 
-If you want to run this project on your local machine, please note the following:
-
-### Prerequisites
- - Node JS (12.x and above)
- - A Mongo DB Database along with `MONGO_URI`
-  
-### Clone the repository
-
-```bash
-git clone https://github.com/Aradhya0/Hostel-Management-System.git
-cd Hostel-Management-System
+```
+Nexstayy/
+  client/         Next.js frontend
+  server/         Express API
 ```
 
-### Install Dependencies
+## Getting started
+
+Requirements: Node.js 18+, a MongoDB connection string, a Razorpay test account, and SMTP credentials for emails.
+
 ```bash
-npm install
+git clone https://github.com/zeusgod230/Nexstayy.git
+cd Nexstayy
+
+cd server && npm install
+cd ../client && npm install
 ```
 
-### Edit `.env` file
-With the Mongo DB cluster you just created, connect to it, and copy the MONGO_URI. It usually begins with `mongodb+srv://`
-```bash
-touch .env
-```
-Inside the `.env` file, copy this statement:
-```MONGODB_URI:<your MONGODB URI here>``` 
+Create `server/.env`:
 
-### Start the dev environment
-```bash
-npm run dev
+```env
+PORT=5000
+MONGODB_URI=
+JWT_SECRET=
+CLIENT_URL=http://localhost:3000
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+SMTP_HOST=
+SMTP_USER=
+SMTP_PASS=
 ```
 
-Wait for a few seconds for the program to compile. Once done, open **http://localhost:3000/** on your machine to browse the website.
+Create `client/.env.local`:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_RAZORPAY_KEY_ID=
+```
+
+Run both servers in separate terminals:
+
+```bash
+cd server && npm run dev
+cd client && npm run dev
+```
+
+The app runs at http://localhost:3000.
 
 ## Contributing
-Contributions are welcome! If you find any bugs or want to add new features, please open an issue or submit a pull request. Make sure to follow the project's coding style and guidelines.
+
+Open an issue to discuss a change, then submit a pull request from a feature branch.
 
 ## License
-This project is licensed under the MIT License.
 
-## Contributors
-This project has been developed by [Mayank Jain](https://mayankjain25.netlify.app) and [Aradhya Kumar](https://aradhyakumar.netlify.app/)
-Feel free to contact me at aradhyasaumay21@gmail.com
+MIT. See [LICENSE](./LICENSE).
 
-May the force be with you!
+## Author
+
+Built by [Ansh](https://github.com/zeusgod230).
